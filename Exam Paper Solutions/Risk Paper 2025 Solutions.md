@@ -202,9 +202,7 @@ $$
 
 Therefore:
 
-$$
-\boxed{P(T\leq68)=72.57\%}
-$$
+**P(T ≤ 68) = 72.57%**
 
 The project has approximately 72.6% confidence of finishing no later than $t_e+5$. This is good as a one-sided deadline probability, but it is incomplete for a perishable deliverable that must also avoid arriving too early.
 
@@ -230,9 +228,7 @@ $$
 P(58<T<68)=0.7257-0.2743
 $$
 
-$$
-\boxed{P(58<T<68)=0.4514=45.14\%}
-$$
+**P(58 < T < 68) = 0.4514 = 45.14%**
 
 This means there is:
 
@@ -252,9 +248,7 @@ $$
 P(63<T<68)=\Phi(0.60)-\Phi(0)
 $$
 
-$$
-\boxed{P(63<T<68)=0.7257-0.5000=0.2257=22.57\%}
-$$
+**P(63 < T < 68) = 0.7257 − 0.5000 = 0.2257 = 22.57%**
 
 Thus, shifting the lower boundary to the mean has **halved** the chance of hitting the original window. There is:
 
