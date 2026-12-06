@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=14mm,bottom=14mm,left=17mm,right=17mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\definecolor{Navy}{HTML}{17365D}
+\definecolor{Blue}{HTML}{2F5597}
+\definecolor{PaleBlue}{HTML}{EAF2F8}
+\definecolor{RuleGrey}{HTML}{B7C9D6}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  pdftitle={One-Page Project Scope},
+  pdfauthor={Christine O'Brien},
+  pdfsubject={Topology Optimisation to Maximise Electricity Delivery Through Irish Transmission Lines}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=4.5mm,itemsep=0.8pt,topsep=1.5pt}
+\renewcommand{\arraystretch}{1.1}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\Label}[1]{\textbf{\color{Blue}#1}}
+
+\begin{document}
+\thispagestyle{empty}
+
+{\LARGE\bfseries\color{Navy} Project Scope\par}
+\vspace{1mm}
+{\large\bfseries Topology Optimisation to Maximise Electricity Delivery Through Irish Transmission Lines\par}
+\vspace{2mm}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{36mm}Y L{39mm}Y@{}}
+\Label{Author} & Christine O'Brien &
+\Label{Academic supervisor} & Prof.\ Harun Siljak \\
+\Label{Industry supervisor} & Bry Johnston, EirGrid &
+\Label{Date} & 4 October 2026 \\
+\end{tabularx}
+}
+\vspace{1mm}
+{\color{Navy}\rule{\textwidth}{0.8pt}}
+
+\Label{Project description and motivation.}
+Ireland's high renewable penetration and the separation of generation from demand create congestion and renewable dispatch-down. Network reinforcement is slow and costly, so better use of existing assets is valuable. This thesis investigates whether optimal transmission switching (OTS)---deliberately opening or closing selected lines---can reroute flows and reveal flexibility. It is a research study, not an operational switching recommendation.
+
+\Label{Objectives.}
+\begin{enumerate}[leftmargin=5mm,itemsep=0.6pt,topsep=1pt]
+  \item Build and verify a transparent fixed-topology DC optimal power-flow (DC OPF) baseline.
+  \item Benchmark the model against hand calculations and a recognised IEEE test system.
+  \item Add a controlled set of binary line-status decisions and test normal, renewable/demand and simple N--1 outage scenarios.
+  \item Compare generation cost, renewable curtailment, congestion, feasibility, switching count and solve time with a fixed baseline.
+  \item Assess whether public EirGrid data can support a bounded Irish case study and produce a reproducible thesis contribution.
+\end{enumerate}
+
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{PaleBlue}}L{0.485\textwidth}@{\hspace{4mm}}>{\columncolor{PaleBlue}}L{0.485\textwidth}@{}}
+\Label{Included scope} &
+\Label{Excluded scope} \\
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}
+  \item Focused transmission-switching literature review.
+  \item Python/PyPSA model with versioned CSV inputs.
+  \item Three-bus illustrative teaching model.
+  \item IEEE benchmark and automated validation tests.
+  \item Fixed-topology DC OPF and limited OTS.
+  \item Renewable, demand and simple N--1 scenarios.
+  \item Public EirGrid data-suitability audit.
+  \item Reproducible analysis, figures and thesis reporting.
+\end{itemize}
+\end{minipage}
+&
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}
+  \item Reactive power and voltage-magnitude analysis.
+  \item Full AC losses and detailed transformer models.
+  \item Frequency/inertia dynamics and protection studies.
+  \item Switching transients or real-time deployment.
+  \item Claims that synthetic inputs represent EirGrid data.
+  \item Operational switching recommendations.
+  \item Whole-grid or AC extensions unless data, validation and schedule gates are passed and supervisor approval is recorded.
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vspace{2mm}
+\begin{tabularx}{\textwidth}{@{}L{30mm}Y@{}}
+\Label{Success criteria} &
+Power balance and line limits pass automated checks; the three-bus result agrees with the hand solution; benchmark differences are explained and within agreed tolerance; every case records feasibility and solver status; results are reproducible from versioned inputs. \\
+\Label{Deliverables} &
+Verified DC OPF baseline; IEEE benchmark; limited OTS experiment; scenario and N--1 analysis; data-suitability assessment; reproducible code/data package; final thesis. \\
+\Label{Resources} &
+Christine O'Brien: research, modelling, validation and reporting. Harun Siljak: academic scope and review. Bry Johnston/EirGrid: industry context and public-data guidance. Tools: Python, PyPSA, HiGHS, pandas, NumPy, Matplotlib and Git. \\
+\Label{Timeline and cost} &
+30 weeks. Notional base budget \texteuro{}75,000; resource allowance \texteuro{}30,000; initial contingency \texteuro{}10,500. Open-source software is the default. \\
+\Label{Scope control} &
+The minimum viable scope is fixed at the DC OPF/OTS study. AC modelling, whole-grid integration or new objectives require a documented change decision. Failed validation, unsuitable data or a two-week schedule variance triggers descoping of optional work. \\
+\end{tabularx}
+
+\end{document}

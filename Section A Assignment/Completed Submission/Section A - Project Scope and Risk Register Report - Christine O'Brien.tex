@@ -1,0 +1,717 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[a4paper,top=18mm,bottom=19mm,left=18mm,right=18mm,headheight=20pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\definecolor{Navy}{HTML}{17365D}
+\definecolor{Blue}{HTML}{2F5597}
+\definecolor{Slate}{HTML}{44546A}
+\definecolor{PaleBlue}{HTML}{D9EAF7}
+\definecolor{RuleGrey}{HTML}{B7C9D6}
+\definecolor{RiskRed}{HTML}{C00000}
+\definecolor{RiskAmber}{HTML}{ED7D31}
+\definecolor{RiskYellow}{HTML}{FFD966}
+\definecolor{RiskGreen}{HTML}{70AD47}
+\definecolor{RowGrey}{HTML}{F4F6F8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  pdftitle={Project Risk Management Report},
+  pdfauthor={Christine O'Brien},
+  pdfsubject={Topology Optimisation to Maximise Electricity Delivery Through Irish Transmission Lines}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{Slate}Project Risk Management Report}
+\rhead{\small\color{Slate}Christine O'Brien}
+\cfoot{\small\color{Slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGrey}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{Blue}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .3ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .2ex}{0.45ex}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=5mm,itemsep=1.5pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=1.5pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\TableHeader}[1]{\cellcolor{Navy}\textcolor{white}{\bfseries #1}}
+\newcommand{\RiskTag}[2]{\colorbox{#1}{\strut\textcolor{white}{\bfseries #2}}}
+\newcommand{\Lead}[1]{\textbf{\color{Blue}#1}}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\raggedright
+\vspace*{12mm}
+{\Huge\bfseries\color{Navy} Project Risk Management Report\par}
+\vspace{22mm}
+
+\begin{tabular}{@{}L{43mm}L{112mm}@{}}
+\textbf{Project title:} & Topology Optimisation to Maximise Electricity Delivery Through Irish Transmission Lines \\[8mm]
+\textbf{Author:} & Christine O'Brien \\[8mm]
+\textbf{Submitted to:} & Prof.\ Kevin O'Kelly \\
+& School of Engineering \\
+& Trinity College Dublin \\[8mm]
+\textbf{Date:} & 4 October 2026 \\
+\end{tabular}
+\vfill
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\end{titlepage}
+\pagenumbering{arabic}
+
+\section*{Executive Summary}
+This report assesses the uncertainty surrounding the topology-optimisation thesis rather than the technical results of the thesis itself. Twenty-five risks were identified through work-breakdown review, structured brainstorming/SWOT, expert discussion and assumption review. The initial matrix contains 8 Red and 10 Amber risks. The dominant exposures are unsuitable EirGrid data, limitations of the DC approximation, modelling errors, infeasible switching decisions, uncontrolled scope and computational growth.
+
+The unmitigated register adds an expected 5.65 weeks across risk events, equivalent to approximately \texteuro{}19,763 at the project's blended weekly cost. The sum of critical-path risk variances is 3.29 weeks$^2$ (standard deviation 1.81 weeks). Proposed controls reduce the register uplift to 0.79 weeks and \texteuro{}2,777; no residual score exceeds 9. The controls have an estimated allocation of \texteuro{}23,000, mostly from the existing resource budget rather than new external expenditure.
+
+The recommended decision is to approve the bounded DC OPF/OTS study subject to three gates: verified baseline and IEEE benchmark, explicit N--1/connectivity tests, and an early EirGrid data-suitability decision with a benchmark/synthetic fallback. Optional whole-grid or AC extensions should proceed only when those gates and the schedule reserve are protected. The risk register should be reviewed fortnightly and at every model stage gate.
+
+\clearpage
+\section{Project Proposal \texorpdfstring{\normalfont\itshape (1 page)}{ (1 page)}}
+
+\subsection{Project Description/Motivation}
+Ireland's high renewable penetration and the separation of generation from demand create congestion and renewable dispatch-down. Network reinforcement is slow and costly, so better use of existing assets is valuable. This thesis investigates whether optimal transmission switching (OTS)---deliberately opening or closing selected lines---can reroute flows and reveal flexibility. The current three-region network is illustrative teaching data, not EirGrid operational data, and the work is a research study rather than an operational switching recommendation.
+
+\subsection{Project Objectives}
+\begin{enumerate}
+  \item Build and verify a transparent fixed-topology DC optimal power-flow (DC OPF) baseline.
+  \item Benchmark it against hand calculations and a recognised IEEE test system.
+  \item Add a controlled set of binary line-status decisions and test normal, renewable/demand and simple N--1 outage scenarios.
+  \item Measure generation cost, renewable curtailment, congestion, feasibility, switching count and solve time against a fixed baseline.
+  \item Assess whether public EirGrid data can support a bounded Irish case study and produce a reproducible thesis contribution.
+\end{enumerate}
+
+\subsection{Project Scope}
+\textbf{Included:} focused literature review; Python/PyPSA and CSV inputs; HiGHS or equivalent solver; three-bus teaching model; IEEE benchmark; DC OPF; limited OTS; scenario/security checks; public-data audit; reproducible analysis and reporting.
+\textbf{Excluded:} reactive power and voltage-magnitude analysis, full AC losses, detailed transformer models, frequency/inertia dynamics, protection, switching transients, real-time deployment and unsupported operational Irish-grid claims. A whole-grid or AC extension requires supervisor approval and passed data, validation and schedule gates.
+
+The project is planned for 30 weeks. Christine O'Brien owns research, modelling, validation and reporting; Harun Siljak provides academic supervision; Bry Johnston/EirGrid provides industry context and public-data guidance. The notional small-project base budget is \texteuro{}75,000, resource allowance \texteuro{}30,000 and initial 10\% contingency \texteuro{}10,500. Success requires passed power-balance/line-limit tests, agreement with the hand case, explained benchmark differences, recorded solver status and reproducible figures from versioned inputs.
+
+\clearpage
+\begin{center}
+\textit{Sections 2--4 should not exceed 18 pages.}
+\end{center}
+\section{Risk Analysis/Identification}
+
+\subsection{Methodology}
+Formal identification used a work breakdown covering literature and planning, data and tools, model design, validation, scenarios, analysis and reporting. It was supplemented by a structured brainstorming/SWOT exercise, review of the Week 2 power-systems expert discussion, and an assumptions review of the current model. Risks were recorded in cause--event--effect form and grouped by the supplied risk-breakdown structure.
+
+Impact and likelihood are each scored from 1 to 5. Impact ranges from negligible ($\leq$1 working day, no objective affected) to severe ($>3$ weeks or threat to submission, safety or thesis validity). Likelihood bands are $<10\%$, 10--29\%, 30--49\%, 50--69\% and $\geq70\%$. Combined score is Impact $\times$ Likelihood: \RiskTag{RiskGreen}{1--5 Green}, \RiskTag{RiskYellow}{6--10 Yellow}, \RiskTag{RiskAmber}{11--15 Amber} and \RiskTag{RiskRed}{16--25 Red}. Time estimates use $O=0.8M$, $P=M(1+\text{score}/25)$ and PERT expected time $T_e=(O+4M+P)/6$.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 1: Scope expansion beyond the agreed DC study}
+\textbf{Risk ID and category:} 1.1.\quad
+\RiskTag{RiskRed}{Impact 4 $\times$ Likelihood 4 = 16 (Red)}
+
+\textbf{Description.} Scope expands from a bounded DC study into a full Irish-network or AC operational model.
+
+\textbf{Cause.} Interesting extensions, stakeholder requests, and unclear stage gates encourage work beyond the agreed thesis boundary.
+
+\textbf{Basis for weighting.} Impact 4: uncontrolled expansion could delay a major milestone by 1-3 weeks and weaken the core thesis. Likelihood 4: several attractive extensions are already under consideration.
+The corresponding task-time assumptions are $O=3.20$, $M=4.00$ and $P=6.56$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 2: Ambiguous objectives and success criteria}
+\textbf{Risk ID and category:} 1.2.\quad
+\RiskTag{RiskAmber}{Impact 4 $\times$ Likelihood 3 = 12 (Amber)}
+
+\textbf{Description.} Research objectives and success criteria remain too broad to support a defensible conclusion.
+
+\textbf{Cause.} The project can optimise cost, renewable curtailment, congestion, resilience, or several competing outcomes.
+
+\textbf{Basis for weighting.} Impact 4: ambiguous criteria could invalidate the evaluation and require major rework. Likelihood 3: the current open questions show that the final objective set is not yet fixed.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.96$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 3: Schedule underestimation}
+\textbf{Risk ID and category:} 1.3.\quad
+\RiskTag{RiskRed}{Impact 4 $\times$ Likelihood 4 = 16 (Red)}
+
+\textbf{Description.} The time required for data work, optimisation, validation, and writing is underestimated.
+
+\textbf{Cause.} Early progress on a three-bus model may not represent the effort needed for switching, scenarios, and thesis-quality validation.
+
+\textbf{Basis for weighting.} Impact 4: a 1-3 week delay would compress validation or writing. Likelihood 4: later tasks contain more uncertainty than the completed teaching model.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=8.20$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 4: Incomplete literature coverage}
+\textbf{Risk ID and category:} 1.4.\quad
+\RiskTag{RiskYellow}{Impact 3 $\times$ Likelihood 3 = 9 (Yellow)}
+
+\textbf{Description.} The literature review misses key optimal-transmission-switching limitations or comparable studies.
+
+\textbf{Cause.} A broad search may favour quantity over close review of the most relevant security, switching, and renewable-integration papers.
+
+\textbf{Basis for weighting.} Impact 3: a gap could weaken positioning and require up to a week of rework. Likelihood 3: the field is broad, although a strong review paper and expert recommendations are available.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.08$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 5: Data governance or confidentiality delay}
+\textbf{Risk ID and category:} 1.5.\quad
+\RiskTag{RiskYellow}{Impact 3 $\times$ Likelihood 2 = 6 (Yellow)}
+
+\textbf{Description.} Governance or confidentiality constraints delay use of non-public network information.
+
+\textbf{Cause.} The boundary between public EirGrid material, expert guidance, and potentially sensitive operational information is not confirmed.
+
+\textbf{Basis for weighting.} Impact 3: an affected dataset could require several days of replacement work. Likelihood 2: the current model is synthetic and public sources are the planned default.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.48$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 6: EirGrid data unavailable or unsuitable}
+\textbf{Risk ID and category:} 2.1.\quad
+\RiskTag{RiskRed}{Impact 5 $\times$ Likelihood 4 = 20 (Red)}
+
+\textbf{Description.} Suitable EirGrid network data are unavailable, incomplete, or delivered too late for model integration.
+
+\textbf{Cause.} Public data may lack consistent topology, electrical parameters, limits, or identifiers required for a solvable network model.
+
+\textbf{Basis for weighting.} Impact 5: dependence on unsuitable data could prevent the proposed Irish case study. Likelihood 4: data completeness was identified by the expert as the principal modelling challenge.
+The corresponding task-time assumptions are $O=4.80$, $M=6.00$ and $P=10.80$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 7: Solver or academic licence unavailable}
+\textbf{Risk ID and category:} 2.2.\quad
+\RiskTag{RiskYellow}{Impact 3 $\times$ Likelihood 2 = 6 (Yellow)}
+
+\textbf{Description.} A required mixed-integer solver or academic licence is unavailable when topology switching is implemented.
+
+\textbf{Cause.} The proposed CPLEX or Gurobi route may depend on licence approval, machine configuration, or feature limits.
+
+\textbf{Basis for weighting.} Impact 3: changing solver could cost up to a week. Likelihood 2: HiGHS provides a credible open-source fallback for the small experiment.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.48$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 8: Resource requirement exceeds estimate}
+\textbf{Risk ID and category:} 3.1.\quad
+\RiskTag{RiskYellow}{Impact 3 $\times$ Likelihood 3 = 9 (Yellow)}
+
+\textbf{Description.} The notional project resource requirement exceeds the order-of-magnitude estimate.
+
+\textbf{Cause.} Extra expert review, data preparation, or repeated model rework consumes more labour than planned.
+
+\textbf{Basis for weighting.} Impact 3: overrun would require reprioritisation but should not stop the academic project. Likelihood 3: data and validation effort remain uncertain.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.72$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 9: Software or computing costs exceed allowance}
+\textbf{Risk ID and category:} 3.2.\quad
+\RiskTag{RiskGreen}{Impact 2 $\times$ Likelihood 2 = 4 (Green)}
+
+\textbf{Description.} Software, cloud-compute, or data-service costs exceed the assumed low-cost tool budget.
+
+\textbf{Cause.} A larger model or proprietary workflow may require paid licences or remote compute.
+
+\textbf{Basis for weighting.} Impact 2: the issue would cause local rework or a small purchase. Likelihood 2: the present stack is open source and the network is small.
+The corresponding task-time assumptions are $O=0.80$, $M=1.00$ and $P=1.16$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 10: Insufficient supervisor availability}
+\textbf{Risk ID and category:} 4.1.\quad
+\RiskTag{RiskAmber}{Impact 4 $\times$ Likelihood 3 = 12 (Amber)}
+
+\textbf{Description.} Academic or industry supervisor availability is insufficient at key decision points.
+
+\textbf{Cause.} Competing commitments can delay decisions on scope, data suitability, validation, and interpretation.
+
+\textbf{Basis for weighting.} Impact 4: delayed decisions could block a major milestone for 1-3 weeks. Likelihood 3: access is established, but the project depends on specialist input.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.44$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 11: Unstable Python or solver environment}
+\textbf{Risk ID and category:} 4.2.\quad
+\RiskTag{RiskAmber}{Impact 4 $\times$ Likelihood 3 = 12 (Amber)}
+
+\textbf{Description.} Python, PyPSA, solver, or dependency incompatibilities make the model environment unstable.
+
+\textbf{Cause.} Package updates, operating-system differences, or solver interfaces change during the project.
+
+\textbf{Basis for weighting.} Impact 4: environment failure can block all modelling and cause major rework. Likelihood 3: scientific Python dependency conflicts are plausible over a multi-month project.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.96$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 12: Loss or inconsistency of code and data}
+\textbf{Risk ID and category:} 4.3.\quad
+\RiskTag{RiskYellow}{Impact 5 $\times$ Likelihood 2 = 10 (Yellow)}
+
+\textbf{Description.} Code, input data, or model outputs are lost or become inconsistent.
+
+\textbf{Cause.} Local-only files, manual edits, poor naming, or untracked CSV changes break the reproducible chain.
+
+\textbf{Basis for weighting.} Impact 5: unrecoverable loss could threaten submission or invalidate results. Likelihood 2: version control exists, but disciplined backup must be maintained.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.20$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 13: Claims exceed the evidence supported by the model}
+\textbf{Risk ID and category:} 5.1.\quad
+\RiskTag{RiskAmber}{Impact 5 $\times$ Likelihood 3 = 15 (Amber)}
+
+\textbf{Description.} The thesis makes operational Irish-grid claims that the illustrative model cannot support.
+
+\textbf{Cause.} A three-region teaching network can be mistaken for EirGrid data or a deployable transmission-switching recommendation.
+
+\textbf{Basis for weighting.} Impact 5: unsupported claims would materially damage thesis validity. Likelihood 3: the project title is Irish-focused while the implemented network is explicitly illustrative.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.80$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 14: Academic and industry expectations diverge}
+\textbf{Risk ID and category:} 5.2.\quad
+\RiskTag{RiskAmber}{Impact 4 $\times$ Likelihood 3 = 12 (Amber)}
+
+\textbf{Description.} Academic and industry stakeholders expect different levels of realism or different outputs.
+
+\textbf{Cause.} The thesis prioritises a defensible research contribution while the industry context may favour actionable system insight.
+
+\textbf{Basis for weighting.} Impact 4: late misalignment could require major changes. Likelihood 3: both audiences are engaged and naturally have different priorities.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.44$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 15: DC approximation is inadequate for the claim}
+\textbf{Risk ID and category:} 6.1.\quad
+\RiskTag{RiskRed}{Impact 5 $\times$ Likelihood 4 = 20 (Red)}
+
+\textbf{Description.} The DC approximation is too simplified for the conclusion being tested.
+
+\textbf{Cause.} DC OPF omits reactive power, voltage magnitude, AC losses, detailed transformers, frequency dynamics, protection, and switching transients.
+
+\textbf{Basis for weighting.} Impact 5: an overextended conclusion would invalidate the central finding. Likelihood 4: the omissions are inherent and material unless the research claim is tightly bounded.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=9.00$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 16: Incorrect model formulation or implementation}
+\textbf{Risk ID and category:} 6.2.\quad
+\RiskTag{RiskRed}{Impact 5 $\times$ Likelihood 4 = 20 (Red)}
+
+\textbf{Description.} Power-flow, objective, limit, or switching constraints are formulated or coded incorrectly.
+
+\textbf{Cause.} Sign conventions, per-unit conversion, binary big-M logic, indexing, or line-limit equations can silently produce plausible but wrong results.
+
+\textbf{Basis for weighting.} Impact 5: undetected errors would invalidate all results. Likelihood 4: mixed-integer power-system models contain several high-risk implementation details.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=9.00$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 17: Switching creates islanding or load shedding}
+\textbf{Risk ID and category:} 6.3.\quad
+\RiskTag{RiskRed}{Impact 5 $\times$ Likelihood 4 = 20 (Red)}
+
+\textbf{Description.} A switching decision islands buses, sheds load, or creates an otherwise infeasible network.
+
+\textbf{Cause.} Binary line opening is selected for apparent cost benefit without sufficient connectivity and security constraints.
+
+\textbf{Basis for weighting.} Impact 5: the recommended topology could be physically unacceptable. Likelihood 4: load shedding and feasibility were specifically identified by the expert as switching risks.
+The corresponding task-time assumptions are $O=3.20$, $M=4.00$ and $P=7.20$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 18: Benefits fail under N--1 security testing}
+\textbf{Risk ID and category:} 6.4.\quad
+\RiskTag{RiskAmber}{Impact 5 $\times$ Likelihood 3 = 15 (Amber)}
+
+\textbf{Description.} Normal-operation benefits disappear or become unsafe under an N-1 contingency.
+
+\textbf{Cause.} The optimisation is evaluated only on the intact network or on too narrow a set of line outages.
+
+\textbf{Basis for weighting.} Impact 5: omission would undermine resilience claims and could hide load-shedding outcomes. Likelihood 3: N-1 testing is planned but not yet implemented.
+The corresponding task-time assumptions are $O=3.20$, $M=4.00$ and $P=6.40$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 19: Model fails benchmark validation}
+\textbf{Risk ID and category:} 6.5.\quad
+\RiskTag{RiskAmber}{Impact 5 $\times$ Likelihood 3 = 15 (Amber)}
+
+\textbf{Description.} The model fails validation against hand calculations or a standard IEEE test system.
+
+\textbf{Cause.} Incorrect data mapping, parameter conventions, or solver configuration produces disagreement with recognised results.
+
+\textbf{Basis for weighting.} Impact 5: a failed benchmark prevents credible use of later outputs. Likelihood 3: the initial hand check is encouraging, but the IEEE comparison remains incomplete.
+The corresponding task-time assumptions are $O=3.20$, $M=4.00$ and $P=6.40$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 20: EirGrid data integration delays the programme}
+\textbf{Risk ID and category:} 7.1.\quad
+\RiskTag{RiskRed}{Impact 4 $\times$ Likelihood 4 = 16 (Red)}
+
+\textbf{Description.} Cleaning and mapping public EirGrid data delays the modelling programme.
+
+\textbf{Cause.} Files may use inconsistent identifiers, time bases, geographies, or missing electrical parameters.
+
+\textbf{Basis for weighting.} Impact 4: integration could delay a major milestone by 1-3 weeks. Likelihood 4: completeness and integration were identified as the principal external challenge.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=8.20$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 21: Topology-switching problem becomes intractable}
+\textbf{Risk ID and category:} 7.2.\quad
+\RiskTag{RiskRed}{Impact 4 $\times$ Likelihood 4 = 16 (Red)}
+
+\textbf{Description.} The topology-switching model becomes computationally intractable as lines and scenarios increase.
+
+\textbf{Cause.} Binary combinations grow rapidly with candidate lines, operating scenarios, and N-1 contingencies.
+
+\textbf{Basis for weighting.} Impact 4: excessive runtime could prevent scenario analysis and a major deliverable. Likelihood 4: computational complexity is a known limitation of optimal transmission switching.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=8.20$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 22: Literature review overruns}
+\textbf{Risk ID and category:} 7.3.\quad
+\RiskTag{RiskAmber}{Impact 3 $\times$ Likelihood 4 = 12 (Amber)}
+
+\textbf{Description.} The literature review overruns and displaces model validation or writing.
+
+\textbf{Cause.} The broad transmission-flexibility field encourages continued reading without a clear stopping rule.
+
+\textbf{Basis for weighting.} Impact 3: overrun could consume up to a week allocated to another task. Likelihood 4: the expert explicitly advised depth over reading too many papers.
+The corresponding task-time assumptions are $O=2.40$, $M=3.00$ and $P=4.44$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 23: Results integration and writing start too late}
+\textbf{Risk ID and category:} 7.4.\quad
+\RiskTag{RiskAmber}{Impact 5 $\times$ Likelihood 3 = 15 (Amber)}
+
+\textbf{Description.} Results integration and thesis writing are left too late for adequate review.
+
+\textbf{Cause.} Model development continues until the deadline and figures, limitations, and interpretation are not drafted incrementally.
+
+\textbf{Basis for weighting.} Impact 5: inadequate writing or review could directly threaten submission quality. Likelihood 3: substantial modelling remains, but incremental reporting can reduce exposure.
+The corresponding task-time assumptions are $O=4.00$, $M=5.00$ and $P=8.00$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 24: Ergonomic strain, fatigue or reduced wellbeing}
+\textbf{Risk ID and category:} 8.1.\quad
+\RiskTag{RiskYellow}{Impact 3 $\times$ Likelihood 3 = 9 (Yellow)}
+
+\textbf{Description.} Sustained computer work causes ergonomic strain, fatigue, or reduced wellbeing.
+
+\textbf{Cause.} Long coding and writing sessions, poor workstation setup, and deadline pressure.
+
+\textbf{Basis for weighting.} Impact 3: illness or strain could remove several working days. Likelihood 3: exposure is regular, although straightforward controls are available.
+The corresponding task-time assumptions are $O=1.60$, $M=2.00$ and $P=2.72$ weeks.
+
+
+\Needspace{10\baselineskip}
+\subsection{Risk 25: Results are misinterpreted or irreproducible}
+\textbf{Risk ID and category:} 9.1.\quad
+\RiskTag{RiskAmber}{Impact 5 $\times$ Likelihood 3 = 15 (Amber)}
+
+\textbf{Description.} Solver outputs are misinterpreted or the reported experiment cannot be reproduced.
+
+\textbf{Cause.} Results depend on unstated assumptions, manual steps, random scenario generation, or unrecorded software/data versions.
+
+\textbf{Basis for weighting.} Impact 5: irreproducible or misread outputs would invalidate the evidence. Likelihood 3: the CSV workflow helps, but the scenario and switching pipeline is still evolving.
+The corresponding task-time assumptions are $O=3.20$, $M=4.00$ and $P=6.40$ weeks.
+
+
+\clearpage
+\section{Risk Assessment}
+This section explains the time estimates, establishes the project critical path and quantifies task and project variance. Durations are in weeks. The workbook uses the same 0.8 optimistic factor and score-linked pessimistic factor so the narrative and spreadsheet remain consistent.
+
+\subsection{Methodology}
+The most-likely duration $M$ is the planned duration of the task exposed to the risk. The optimistic duration $O=0.8M$ assumes efficient execution without the risk event. The pessimistic duration $P=M(1+\text{score}/25)$ scales exposure with the 5-by-5 matrix. PERT expected duration and variance are:
+\[
+T_e=\frac{O+4M+P}{6}, \qquad \sigma^2=\left(\frac{P-O}{6}\right)^2.
+\]
+Risk-event variances are treated as independent for this assignment-level estimate. This is transparent but does not replace schedule simulation where risks are correlated or mutually exclusive.
+
+\subsection{Critical Path}
+\rowcolors{2}{RowGrey}{white}
+\begin{tabularx}{\textwidth}{C{8mm}Y C{17mm} C{11mm} C{10mm} C{10mm} C{12mm} C{14mm}}
+\toprule
+\TableHeader{ID} & \TableHeader{Task} & \TableHeader{Pred.} & \TableHeader{Dur.} & \TableHeader{ES} & \TableHeader{EF} & \TableHeader{Float} & \TableHeader{Critical} \\
+\midrule
+A & Scope and acceptance criteria & -- & 2 & 0 & 2 & 0 & \textbf{Yes} \\
+B & Focused literature review & A & 5 & 2 & 7 & 14 & No \\
+C & Fixed-topology DC OPF baseline & A & 4 & 2 & 6 & 0 & \textbf{Yes} \\
+D & IEEE benchmark and test suite & C & 4 & 6 & 10 & 0 & \textbf{Yes} \\
+E & OTS formulation and solver tests & D & 6 & 10 & 16 & 0 & \textbf{Yes} \\
+F & Renewable, demand and N--1 scenarios & E & 5 & 16 & 21 & 0 & \textbf{Yes} \\
+G & Public-data audit and gated case study & D & 5 & 10 & 15 & 6 & No \\
+H & Analysis and thesis integration & F, G & 4 & 21 & 25 & 0 & \textbf{Yes} \\
+I & Final review and submission & H & 3 & 25 & 28 & 0 & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\rowcolors{2}{white}{white}
+
+The critical path is \textbf{A--C--D--E--F--H--I}, with a baseline duration of 28 weeks. The 30-week project plan therefore contains two weeks of management reserve. Literature review and the data audit run in parallel and are non-critical unless their available float is consumed.
+
+\subsection{Variance analysis}
+\rowcolors{2}{RowGrey}{white}
+\begin{tabularx}{\textwidth}{C{10mm}Y C{11mm} C{11mm} C{11mm} C{14mm} C{17mm}}
+\toprule
+\TableHeader{Risk} & \TableHeader{Critical-path exposure} & \TableHeader{$O$} & \TableHeader{$M$} & \TableHeader{$P$} & \TableHeader{Initial $\sigma^2$} & \TableHeader{Mitigated $\sigma^2$} \\
+\midrule
+1.1 & Scope expansion beyond the agreed DC study & 3.20 & 4.00 & 6.56 & 0.314 & 0.086 \\
+1.2 & Ambiguous objectives and success criteria & 1.60 & 2.00 & 2.96 & 0.051 & 0.014 \\
+6.2 & Incorrect model formulation or implementation & 4.00 & 5.00 & 9.00 & 0.694 & 0.134 \\
+6.5 & Model fails benchmark validation & 3.20 & 4.00 & 6.40 & 0.284 & 0.086 \\
+7.2 & Topology-switching problem becomes intractable & 4.00 & 5.00 & 8.20 & 0.490 & 0.134 \\
+6.3 & Switching creates islanding or load shedding & 3.20 & 4.00 & 7.20 & 0.444 & 0.086 \\
+6.4 & Benefits fail under N--1 security testing & 3.20 & 4.00 & 6.40 & 0.284 & 0.058 \\
+7.4 & Results integration and writing start too late & 4.00 & 5.00 & 8.00 & 0.444 & 0.188 \\
+9.1 & Results are misinterpreted or irreproducible & 3.20 & 4.00 & 6.40 & 0.284 & 0.086 \\
+\bottomrule
+\end{tabularx}
+\rowcolors{2}{white}{white}
+
+The initial sum of critical-path variances is 3.29 weeks$^2$, giving $\sigma=1.81$ weeks. After controls it is 0.87 weeks$^2$, giving $\sigma=0.93$ weeks. At an indicative one-sided 80\% confidence level, the statistical allowance is $0.842\sigma$: 1.53 weeks initially and 0.79 weeks after treatment. The two-week management reserve is therefore insufficient before treatment but proportionate after controls, provided stage gates are enforced.
+
+\clearpage
+\begin{landscape}
+\section{Risk Management}
+
+\subsection{Mitigation strategies, costs, resulting Pessimistic times.}
+Costs are order-of-magnitude allocations for planning and control work. They primarily consume the existing resource allowance; they are not all new cash expenditure and several controls share the same test, meeting or documentation activity.
+
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{RowGrey}{white}
+\begin{longtable}{C{8mm} L{135mm} C{14mm} C{17mm} C{18mm} C{18mm} L{28mm}}
+\toprule
+\TableHeader{ID} & \TableHeader{Mitigation strategy} & \TableHeader{Residual score} & \TableHeader{Cost} & \TableHeader{Initial $P$} & \TableHeader{Mitigated $P$} & \TableHeader{Owner} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\small\itshape Mitigation table continued from previous page}\\
+\toprule
+\TableHeader{ID} & \TableHeader{Mitigation strategy} & \TableHeader{Residual score} & \TableHeader{Cost} & \TableHeader{Initial $P$} & \TableHeader{Mitigated $P$} & \TableHeader{Owner} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\small\itshape Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1.1 & Freeze a minimum viable scope and change log; require supervisor approval before adding an AC model, whole-grid data, or new objectives. & \RiskTag{RiskYellow}{6} & \texteuro{}500 & 6.56 & 4.96 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+1.2 & Agree a primary question, baseline, metrics, and acceptance tests with supervisors; record them in a one-page validation plan. & \RiskTag{RiskGreen}{4} & \texteuro{}500 & 2.96 & 2.32 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+1.3 & Use fortnightly milestones, reserve the final four weeks for integration and writing, and descale optional scenarios when schedule thresholds are missed. & \RiskTag{RiskYellow}{9} & \texteuro{}1,000 & 8.20 & 6.80 & Christine \\ 
+\addlinespace[0.5pt]
+1.4 & Use a documented search string and inclusion criteria, backward/forward citation checks, and supervisor review of the core-paper set. & \RiskTag{RiskGreen}{4} & \texteuro{}500 & 4.08 & 3.48 & Christine \\ 
+\addlinespace[0.5pt]
+1.5 & Use public or synthetic data by default; document provenance; obtain written approval before using any restricted information. & \RiskTag{RiskGreen}{2} & \texteuro{}250 & 2.48 & 2.16 & Christine / Bry \\ 
+\addlinespace[0.5pt]
+2.1 & Treat an IEEE benchmark plus synthetic Irish-style scenarios as the committed deliverable; perform an early data-gap assessment and make EirGrid integration a gated extension. & \RiskTag{RiskYellow}{9} & \texteuro{}2,000 & 10.80 & 8.16 & Christine / Bry \\ 
+\addlinespace[0.5pt]
+2.2 & Prototype with open-source HiGHS through PyPSA; test mixed-integer capability early and retain a documented solver-abstraction path. & \RiskTag{RiskGreen}{1} & \texteuro{}500 & 2.48 & 2.08 & Christine \\ 
+\addlinespace[0.5pt]
+3.1 & Track effort by work package monthly, use the 10\% contingency only through change control, and prioritise thesis-critical outputs. & \RiskTag{RiskGreen}{4} & \texteuro{}250 & 2.72 & 2.32 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+3.2 & Use Python, PyPSA, HiGHS, pandas, NumPy, and Matplotlib; obtain approval before any paid service or licence. & \RiskTag{RiskGreen}{1} & \texteuro{}0 & 1.16 & 1.04 & Christine \\ 
+\addlinespace[0.5pt]
+4.1 & Book recurring meetings, circulate concise decision papers in advance, and maintain a dated assumptions/decisions log. & \RiskTag{RiskYellow}{6} & \texteuro{}500 & 4.44 & 3.72 & Christine / Supervisors \\ 
+\addlinespace[0.5pt]
+4.2 & Pin tested versions, keep a lock/environment file, run a smoke test after updates, and record setup instructions. & \RiskTag{RiskGreen}{4} & \texteuro{}750 & 2.96 & 2.32 & Christine \\ 
+\addlinespace[0.5pt]
+4.3 & Use Git with remote backup, immutable raw-data folders, tagged releases, scripted outputs, and weekly restore checks. & \RiskTag{RiskGreen}{2} & \texteuro{}500 & 4.20 & 3.24 & Christine \\ 
+\addlinespace[0.5pt]
+5.1 & Label every synthetic input and figure; separate mechanism demonstration from operational conclusions; require claim-to-evidence review. & \RiskTag{RiskYellow}{6} & \texteuro{}750 & 4.80 & 3.72 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+5.2 & Agree deliverables, minimum evidence, and optional extensions jointly; record decisions after each review meeting. & \RiskTag{RiskYellow}{6} & \texteuro{}500 & 4.44 & 3.72 & Christine / Supervisors \\ 
+\addlinespace[0.5pt]
+6.1 & Constrain claims to the DC mechanism, document assumptions, compare selected cases with literature or an AC check if feasible, and list validity limits. & \RiskTag{RiskYellow}{6} & \texteuro{}1,500 & 9.00 & 6.20 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+6.2 & Use hand calculations, unit tests, balance/limit assertions, independent equation review, and comparison with PyPSA and IEEE reference cases. & \RiskTag{RiskYellow}{6} & \texteuro{}2,500 & 9.00 & 6.20 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+6.3 & Enforce connectivity and load-service checks, cap switching operations, test each candidate state, and penalise or prohibit involuntary shedding. & \RiskTag{RiskYellow}{6} & \texteuro{}1,500 & 7.20 & 4.96 & Christine \\ 
+\addlinespace[0.5pt]
+6.4 & Define a contingency set, run pre/post-switch N-1 checks, report infeasible cases, and prevent security claims without those tests. & \RiskTag{RiskGreen}{4} & \texteuro{}1,500 & 6.40 & 4.64 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+6.5 & Create staged acceptance tests: three-bus hand result, fixed-topology IEEE case, then switching; stop extension work until discrepancies are resolved. & \RiskTag{RiskYellow}{6} & \texteuro{}2,000 & 6.40 & 4.96 & Christine \\ 
+\addlinespace[0.5pt]
+7.1 & Run an early data audit, create a data dictionary and automated checks, and time-box integration before reverting to the benchmark/synthetic case. & \RiskTag{RiskYellow}{9} & \texteuro{}1,500 & 8.20 & 6.80 & Christine / Bry \\ 
+\addlinespace[0.5pt]
+7.2 & Limit candidate lines and operations, benchmark solve time at each scale, use staged scenarios, and stop growth at a predefined runtime threshold. & \RiskTag{RiskYellow}{6} & \texteuro{}1,250 & 8.20 & 6.20 & Christine \\ 
+\addlinespace[0.5pt]
+7.3 & Use a review matrix, prioritise 2-3 core papers plus targeted supporting evidence, and close the primary search at a dated milestone. & \RiskTag{RiskGreen}{4} & \texteuro{}500 & 4.44 & 3.48 & Christine \\ 
+\addlinespace[0.5pt]
+7.4 & Write methods now, automate figures/tables, set chapter deadlines, and freeze the model four weeks before submission except for defect fixes. & \RiskTag{RiskYellow}{8} & \texteuro{}1,000 & 8.00 & 6.60 & Christine / Harun \\ 
+\addlinespace[0.5pt]
+8.1 & Use an ergonomic workstation, scheduled breaks, realistic weekly hours, task rotation, and early escalation of health concerns. & \RiskTag{RiskGreen}{4} & \texteuro{}250 & 2.72 & 2.32 & Christine \\ 
+\addlinespace[0.5pt]
+9.1 & Script all runs, save configurations and solver status, use fixed seeds, publish input/output provenance, and obtain an independent rerun of key cases. & \RiskTag{RiskYellow}{6} & \texteuro{}1,000 & 6.40 & 4.96 & Christine \\ 
+\addlinespace[0.5pt]
+\end{longtable}
+\rowcolors{2}{white}{white}
+\end{landscape}
+
+\subsection{Discuss the original and mitigated contingencies in terms of both time and cost}
+Summing the register's expected-time uplifts gives an original time contingency of 5.65 weeks. At the blended project rate of \texteuro{}3,500 per week, this is \texteuro{}19,763. The initial fixed contingency of \texteuro{}10,500 is therefore \texteuro{}9,263 below the unmitigated register estimate.
+
+After treatment, expected uplift falls to 0.79 weeks or \texteuro{}2,777. The estimated control allocation is \texteuro{}23,000; it is justified because it protects validity and schedule as well as reducing time-cost exposure, and most of it is planned labour already captured within the \texteuro{}30,000 resource allowance. The \texteuro{}10,500 contingency should remain controlled centrally rather than be reduced to the residual estimate, because the arithmetic sum does not model correlation, emerging risks or estimation error.
+
+\subsection{Decision Tree}
+The same decision structure is applied to each of the five highest initial risks. The decision is whether to fund the control. A chance node then represents occurrence/non-occurrence using the midpoint of the likelihood band. Outcome loss is the pessimistic delay above $M$ multiplied by \texteuro{}3,500 per week.
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=11mm and 18mm,
+  decision/.style={diamond,draw=Navy,thick,fill=PaleBlue,align=center,inner sep=1.5pt},
+  chance/.style={circle,draw=Blue,thick,fill=RowGrey,minimum size=8mm},
+  outcome/.style={rounded corners,draw=RuleGrey,fill=white,align=left,inner sep=3pt},
+  edge/.style={-{Latex[length=2mm]},thick,draw=Slate}
+]
+\node[decision] (d) {Apply\\control?};
+\node[chance,above right=of d] (m) {};
+\node[chance,below right=of d] (n) {};
+\node[outcome,above right=7mm and 18mm of m] (mo) {Risk occurs: control cost\\$+\,$residual outcome loss};
+\node[outcome,below right=7mm and 18mm of m] (mn) {No event: control cost only};
+\node[outcome,above right=7mm and 18mm of n] (no) {Risk occurs: full outcome loss};
+\node[outcome,below right=7mm and 18mm of n] (nn) {No event: zero outcome loss};
+\draw[edge] (d) -- node[above left,font=\small] {Mitigate} (m);
+\draw[edge] (d) -- node[below left,font=\small] {Do not} (n);
+\draw[edge] (m) -- node[above,font=\scriptsize] {$p_r$} (mo);
+\draw[edge] (m) -- node[below,font=\scriptsize] {$1-p_r$} (mn);
+\draw[edge] (n) -- node[above,font=\scriptsize] {$p$} (no);
+\draw[edge] (n) -- node[below,font=\scriptsize] {$1-p$} (nn);
+\end{tikzpicture}
+\end{center}
+
+\small
+\rowcolors{2}{RowGrey}{white}
+\begin{tabularx}{\textwidth}{C{8mm} C{10mm} C{18mm} C{18mm} C{12mm} C{18mm} C{18mm} C{17mm}}
+\toprule
+\TableHeader{ID} & \TableHeader{$p$} & \TableHeader{Full loss} & \TableHeader{No-control EMV} & \TableHeader{$p_r$} & \TableHeader{Control cost} & \TableHeader{Control EMV} & \TableHeader{EMV saving} \\
+\midrule
+2.1 & 60\% & \texteuro{}16,800 & \texteuro{}10,080 & 40\% & \texteuro{}2,000 & \texteuro{}5,024 & \texteuro{}5,056 \\
+6.1 & 60\% & \texteuro{}14,000 & \texteuro{}8,400 & 20\% & \texteuro{}1,500 & \texteuro{}2,340 & \texteuro{}6,060 \\
+6.2 & 60\% & \texteuro{}14,000 & \texteuro{}8,400 & 20\% & \texteuro{}2,500 & \texteuro{}3,340 & \texteuro{}5,060 \\
+6.3 & 60\% & \texteuro{}11,200 & \texteuro{}6,720 & 20\% & \texteuro{}1,500 & \texteuro{}2,172 & \texteuro{}4,548 \\
+1.1 & 60\% & \texteuro{}8,960 & \texteuro{}5,376 & 20\% & \texteuro{}500 & \texteuro{}1,172 & \texteuro{}4,204 \\
+\bottomrule
+\end{tabularx}
+\rowcolors{2}{white}{white}
+\normalsize
+
+All five controls have a lower expected monetary value than the do-nothing branch under the stated assumptions. The tree supports treatment but does not monetise academic validity, reputational damage or loss of the thesis contribution, so it understates the benefit of validation controls.
+
+\clearpage
+\subsection{Tornado Diagram.}
+The diagram ranks the five decision-tree risks by gross pessimistic delay-cost exposure. Red is initial exposure and green is residual exposure after treatment. The width reduction shows where controls provide the greatest sensitivity benefit.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[RuleGrey] (0.00,-0.55) -- (0.00,4.55);\node[anchor=north,font=\scriptsize] at (0.00,-0.58) {\texteuro{}0k};
+\draw[RuleGrey] (2.41,-0.55) -- (2.41,4.55);\node[anchor=north,font=\scriptsize] at (2.41,-0.58) {\texteuro{}3k};
+\draw[RuleGrey] (4.82,-0.55) -- (4.82,4.55);\node[anchor=north,font=\scriptsize] at (4.82,-0.58) {\texteuro{}6k};
+\draw[RuleGrey] (7.23,-0.55) -- (7.23,4.55);\node[anchor=north,font=\scriptsize] at (7.23,-0.58) {\texteuro{}9k};
+\draw[RuleGrey] (9.64,-0.55) -- (9.64,4.55);\node[anchor=north,font=\scriptsize] at (9.64,-0.58) {\texteuro{}12k};
+\draw[RuleGrey] (12.05,-0.55) -- (12.05,4.55);\node[anchor=north,font=\scriptsize] at (12.05,-0.58) {\texteuro{}15k};
+\draw[RuleGrey] (14.46,-0.55) -- (14.46,4.55);\node[anchor=north,font=\scriptsize] at (14.46,-0.58) {\texteuro{}18k};
+
+\node[anchor=east,font=\small\bfseries] at (-0.25,4) {2.1};
+\fill[RiskRed!82] (0,4.06) rectangle (13.50,4.36);
+\fill[RiskGreen!85!black] (0,3.72) rectangle (6.07,4.02);
+\node[anchor=west,font=\scriptsize] at (13.62,4.21) {\texteuro{}16.8k};
+\node[anchor=west,font=\scriptsize] at (6.19,3.87) {\texteuro{}7.6k};
+
+
+\node[anchor=east,font=\small\bfseries] at (-0.25,3) {6.1};
+\fill[RiskRed!82] (0,3.06) rectangle (11.25,3.36);
+\fill[RiskGreen!85!black] (0,2.72) rectangle (3.38,3.02);
+\node[anchor=west,font=\scriptsize] at (11.37,3.21) {\texteuro{}14.0k};
+\node[anchor=west,font=\scriptsize] at (3.50,2.87) {\texteuro{}4.2k};
+
+
+\node[anchor=east,font=\small\bfseries] at (-0.25,2) {6.2};
+\fill[RiskRed!82] (0,2.06) rectangle (11.25,2.36);
+\fill[RiskGreen!85!black] (0,1.72) rectangle (3.38,2.02);
+\node[anchor=west,font=\scriptsize] at (11.37,2.21) {\texteuro{}14.0k};
+\node[anchor=west,font=\scriptsize] at (3.50,1.87) {\texteuro{}4.2k};
+
+
+\node[anchor=east,font=\small\bfseries] at (-0.25,1) {6.3};
+\fill[RiskRed!82] (0,1.06) rectangle (9.00,1.36);
+\fill[RiskGreen!85!black] (0,0.72) rectangle (2.70,1.02);
+\node[anchor=west,font=\scriptsize] at (9.12,1.21) {\texteuro{}11.2k};
+\node[anchor=west,font=\scriptsize] at (2.82,0.87) {\texteuro{}3.4k};
+
+
+\node[anchor=east,font=\small\bfseries] at (-0.25,0) {1.1};
+\fill[RiskRed!82] (0,0.06) rectangle (7.20,0.36);
+\fill[RiskGreen!85!black] (0,-0.28) rectangle (2.70,0.02);
+\node[anchor=west,font=\scriptsize] at (7.32,0.21) {\texteuro{}9.0k};
+\node[anchor=west,font=\scriptsize] at (2.82,-0.13) {\texteuro{}3.4k};
+
+\node[anchor=west,font=\small] at (0,5.05) {\colorbox{RiskRed!82}{\textcolor{white}{Initial}}\quad
+\colorbox{RiskGreen!85!black}{\textcolor{white}{Residual}}};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Interpretation.}
+\begin{itemize}
+  \item Model-validity risks 6.1 and 6.2 have the largest technical exposure; benchmark and test-suite controls materially reduce both.
+  \item Data risk 2.1 retains the largest residual monetary exposure, supporting an early and time-boxed data-suitability gate.
+  \item Scope control for risk 1.1 is inexpensive relative to its expected benefit and should be implemented immediately.
+\end{itemize}
+
+\clearpage
+\section{Recommendations \texorpdfstring{\normalfont\itshape (1 page)}{ (1 page)}}
+\begin{enumerate}
+  \item \textbf{Approve a bounded minimum viable thesis.} Commit to the fixed-topology DC OPF, recognised benchmark, limited OTS experiment and defined scenarios. Treat AC or whole-grid work as optional and subject to formal change control.
+  \item \textbf{Make validation a release gate.} No switching result should enter the thesis conclusions until power balance, line limits, hand calculations and the IEEE benchmark pass documented acceptance tests.
+  \item \textbf{Protect network feasibility and security.} Enforce connectivity and load-service checks, limit switching operations and complete N--1 testing before making resilience claims.
+  \item \textbf{Decide the EirGrid-data route early.} Complete a time-boxed data audit with Bry Johnston. If topology or electrical parameters are inadequate, use the IEEE and synthetic cases as the committed evidence rather than allowing data cleaning to consume the critical path.
+  \item \textbf{Control the environment and evidence chain.} Pin software versions, version all CSV inputs, automate figures and tables, save solver status and arrange an independent rerun of the key cases.
+  \item \textbf{Protect writing and review time.} Freeze feature development four weeks before submission except for defects, draft methods and limitations early, and retain the two-week management reserve after mitigation.
+  \item \textbf{Maintain active governance.} Review the register fortnightly and at each stage gate. Escalate any new Red risk, failed validation gate, loss of a committed data source or two-week schedule variance to the academic supervisor.
+\end{enumerate}
+
+On this basis, the project should proceed. The key condition is disciplined scope and evidence: the study can make a defensible contribution by demonstrating and evaluating the optimisation mechanism without claiming that a simplified illustrative network represents deployable EirGrid practice.
+
+\end{document}

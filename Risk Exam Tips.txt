@@ -1,0 +1,25 @@
+Risk Exam Tips
+Below are hints of what is going to be on the risk exam, along with concepts that should be used to answer questions, i should understand all the concepts below and use this in the way I answer the questions on the exam.
+The notes were taken quickly during class so there is potential for spelling errors or typos, so make the best contextualised guess taking ing the broader meaning of the sentence along with the solution.
+
+What I want is for you to 1. read the exam tips, 2. look at the section A lectures C:\Users\chris\OneDrive - Trinity College Dublin\Documents\Year 5 Modules\Risk Management\Sectionn A Lectures, look at the section B lectures C:\Users\chris\OneDrive - Trinity College Dublin\Documents\Year 5 Modules\Risk Management\Section B Assignment\Section B Lectures 3. write a markdown for solutions to the 2025 paperC:\Users\chris\OneDrive - Trinity College Dublin\Documents\Year 5 Modules\Risk Management\Exam Papers\Risk Paper 2025.pdf, 4. write a prompt C:\Users\chris\OneDrive - Trinity College Dublin\Documents\Year 5 Modules\Risk Management\Exam Paper Solutions\Prompt for Exam Paper Solutions.txt so that I can quickly generate exam solutions to future papers.
+
+Risk - companies are very risk adverse
+Drives dehaviour in companies, things take time to avoid niL
+David Caffrey - chemical safety
+Colin - chemical
+Titanium res cobalt chrome -> mingoy for oxygen -> dust explosion -> ratio of particles to air -> more concern about reactive particles and dust inhalation
+3D metal printing -> disposal -> air flow rater building an environment that helps  operate safety. Help maintaining the building -> changing the filter eg. stryker -> identified hazards normally step designed engineering -> templates to navigate environment
+
+Health & Safety Authority (on exam) -> aggresisenom -> building trips and falls and computer liver failure etc -> completeness, correctness, consistency in applying standards, lack of consistency canb cause confusion 
+
+3D metal print, Additive Manufacturing, Reactive mitigation strategies -> processors -> atex standards -> david real world contact
+Nanomaterials -> frontier -> new additives into old tech -> renewables -> recyclable, sustainable, new ideas carry risk
+Asbestos -> documentary -> its lessons for engineering -> came up with a new use -> advantages and uses of asbestos -> wonder material, insulator, then the realisations, people getting sick, insulations blankets -> in lungs caranogenic 
+dam action -> stitch into nanomaterials one development 
+CE marketing and compliance -> vast majority of products require it -> concerns with China, stand over it as distributer. Know how to do it, why it is important 
+CCPC -> know powers, what it can do , Health and Safety and W at work -> connect it 
+
+Could argue a case we have at college -> what was at fault - tools, pieces, boss? scenarios, applications
+
+Giving an informed, contextualised view is paramount. Connect the theory and the real world.

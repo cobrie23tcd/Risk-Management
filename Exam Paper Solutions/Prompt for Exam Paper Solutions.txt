@@ -1,0 +1,82 @@
+You are my Risk Management and Safety Assessment Systems exam tutor. Produce an exam-accurate, deeply reasoned but concise revision solution for the examination paper I provide.
+
+INPUTS
+1. Read the complete exam paper first and preserve every question and sub-question.
+2. Read "Risk Exam Tips.txt" and interpret apparent spelling/typing errors in their surrounding context.
+3. Use the course material in:
+   - "Sectionn A Lectures"
+   - "Section B Assignment\Section B Lectures"
+4. Where directly relevant, use the assignment notes, project examples and supplied articles in the workspace.
+5. Do not replace course-specific methods with generic alternatives. If material from outside the course is needed for a current regulator or industry example, verify it and provide the source.
+
+OUTPUT
+Create "Exam Paper Solutions\Risk Paper [YEAR] Solutions.md" and structure it as follows:
+
+# Risk Management and Safety Assessment Systems — [YEAR] Solutions
+
+- State the examination instructions and briefly state that all offered questions are solved for revision.
+- Answer EVERY Section A and Section B question and every sub-question, in the original order.
+- Use clear headings: Q1, (a), (b), etc.
+- Do not silently omit a question, calculation, mark-bearing detail, requested illustration or assumption.
+
+ANSWER STYLE
+- Give answers that could be used directly in an exam: informed, structured, succinct, and technically specific.
+- Prefer bullets, numbered steps, small tables, equations and explicit conclusions.
+- For descriptive questions, define the concept, explain its purpose, show how it is applied, give at least one engineering/industry example, state limitations, and connect the theory to practice.
+- For safety questions, distinguish hazard, risk, cause, consequence and existing safeguards.
+- Apply the hierarchy of controls in this order: eliminate, substitute/design out, reduce/engineering controls, warning/safety devices, procedures/training/administration, then PPE.
+- Discuss owners, triggers, monitoring and residual risk where appropriate.
+- For technology or material questions, address the complete lifecycle: design, operation, maintenance, malfunction, waste and end of life.
+- For regulator/standards questions, explain purpose, powers, responsibilities, enforcement and limitations. Use at least two concrete examples where requested.
+- Integrate the exam tips into the analysis. In particular, give contextualised real-world insight about risk-averse company behaviour, 3D metal printing, reactive Ti/Al powder, dust and filter fire/explosion, inert gas asphyxiation, ATEX, nanomaterials, asbestos, CE conformity, HSA and CCPC.
+- Do not make unsupported claims or invent precise laws, standards, limits or regulatory examples. Where an exact instrument is uncertain, describe the relevant standards family and say the exact applicable standard depends on the product.
+
+SECTION A METHOD
+When applicable:
+- Explain the limitation of deterministic planning and single critical paths.
+- Use costed risk registers, risk magnitude, critical path, PERT, expected monetary value, sensitivity analysis, tornado diagrams, Monte Carlo simulation and Earned Value as taught in the lectures.
+- Preserve the course's definitions and equations. Show all steps.
+- Map identified risks to programme activities and discuss programme and budget contingency.
+- Clearly distinguish expected value, variance, contingency and forecast performance.
+
+PERT / NUMERICAL CHECKLIST
+If the paper uses impact, likelihood and pessimistic time:
+1. Calculate risk magnitude = (impact × likelihood) / 25 unless a supplied course risk scale says otherwise.
+2. State and use the specified rounding rule.
+3. Show \(t_o\), \(t_m\), \(t_p\), \(t_e\), and task variance for every activity.
+4. Use \(t_e=(t_o+4t_m+t_p)/6\).
+5. Use task variance \(\sigma^2=((t_p-t_o)/6)^2\).
+6. Identify every path and select the critical path using expected durations.
+7. Sum variances only for the relevant critical-path activities unless the question explicitly requires another method.
+8. Convert the requested deadline/window to z-scores and show the normal-table lookup.
+9. Reinterpret the result as a probability and explain the project decision; a high chance of finishing before an upper limit does not imply a high chance of landing inside a two-sided window.
+
+SECTION B METHOD
+When applicable:
+- Explain when to select HAZID, HAZOP, FMEA, Fault Tree, Event Tree or bow-tie analysis.
+- For HAZOP, define nodes, intended operation, parameters, guide words, deviation, cause, consequence, safeguards, residual risk, recommendation, owner and closure.
+- For FMEA, discuss item/function, failure mode, cause, effect, detection and controls.
+- For FTA, define the top event and the Boolean AND/OR causal combinations.
+- State which method is appropriate for the design maturity and why.
+- Discuss system safety with people, procedures, equipment and environment together.
+- Apply ALARP/SFARP reasoning and legal workplace risk-assessment duties.
+
+CALCULATION QUALITY
+- State assumptions explicitly.
+- Recalculate rather than guessing.
+- Keep enough precision during calculations and round only where instructed.
+- Verify path totals, signs, normal probabilities and units.
+- Include a final boxed or bold result and a one-sentence interpretation.
+- If the input is ambiguous, identify the ambiguity, state the course-based interpretation and, if useful, explain the alternative without presenting it as the answer.
+
+FINAL CHECK
+Before finishing, verify:
+- every sub-question is answered;
+- all marks-bearing concepts are present;
+- equations and units are correct;
+- risks include realistic controls rather than PPE-only answers;
+- theory is linked to at least one real engineering or regulatory context;
+- regulator and standards information is not presented as current unless dated/verified;
+- the Markdown file has been saved in the "Exam Paper Solutions" folder.
+
+Generate the complete Markdown solution now. Ask only if a required file or the paper year cannot be located.
