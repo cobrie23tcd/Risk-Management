@@ -27,9 +27,9 @@ A costed risk register explicitly connects an event to its cause, consequence, l
 2. estimate a pessimistic impact assuming the event occurs;
 3. calculate expected exposure as:
 
-\[
+$$
 \text{Expected exposure}=\text{Probability or risk magnitude}\times\text{Potential impact}
-\]
+$$
 
 4. compare expected loss with mitigation cost;
 5. select and justify contingency; and
@@ -99,35 +99,35 @@ EV should be used together with a risk register, critical-path analysis, trend r
 
 The course method treats the risk score as a magnitude relative to the maximum matrix score:
 
-\[
+$$
 \text{Risk magnitude}=\frac{\text{Impact}\times\text{Likelihood}}{25}
-\]
+$$
 
-The pessimistic duration is therefore multiplied by the risk magnitude to obtain \(t_m\). The optimistic duration is \(0.75t_m\). Both durations are rounded **up** to the nearest whole day as instructed.
+The pessimistic duration is therefore multiplied by the risk magnitude to obtain $t_m$. The optimistic duration is $0.75t_m$. Both durations are rounded **up** to the nearest whole day as instructed.
 
-\[
+$$
 t_e=\frac{t_o+4t_m+t_p}{6},
 \qquad
 \sigma^2=\left(\frac{t_p-t_o}{6}\right)^2
-\]
+$$
 
 ### (a) Optimistic, most-likely and pessimistic times
 
 For example, Activity A has:
 
-\[
+$$
 \text{Magnitude}=\frac{3\times5}{25}=0.60
-\]
+$$
 
-\[
+$$
 t_m=\lceil30(0.60)\rceil=18\text{ days}
-\]
+$$
 
-\[
+$$
 t_o=\lceil18(0.75)\rceil=14\text{ days}
-\]
+$$
 
-| Activity | Impact × likelihood | Risk magnitude | \(t_p\) | \(t_m=\lceil t_pM\rceil\) | \(t_o=\lceil0.75t_m\rceil\) |
+| Activity | Impact × likelihood | Risk magnitude | $t_p$ | $t_m=\lceil t_pM\rceil$ | $t_o=\lceil0.75t_m\rceil$ |
 |---|---:|---:|---:|---:|---:|
 | A | 15 | 0.60 | 30 | 18 | 14 |
 | B | 12 | 0.48 | 25 | 12 | 9 |
@@ -142,7 +142,7 @@ t_o=\lceil18(0.75)\rceil=14\text{ days}
 
 ### (b) Expected activity times and project critical path
 
-| Activity | \(t_o\) | \(t_m\) | \(t_p\) | \(t_e\) days | Variance, days² |
+| Activity | $t_o$ | $t_m$ | $t_p$ | $t_e$ days | Variance, days² |
 |---|---:|---:|---:|---:|---:|
 | A | 14 | 18 | 30 | 19.33 | 7.11 |
 | B | 9 | 12 | 25 | 13.67 | 7.11 |
@@ -166,73 +166,73 @@ All complete paths are:
 
 Therefore:
 
-\[
+$$
 \boxed{t_{e,\text{proj}}=63.0\text{ days}}
-\]
+$$
 
-and the expected critical path is **A–C–G–I–J**. When merged, H finishes through its later predecessor by day \(56.17\), I finishes by day \(60.50\), and J finishes by day \(63.00\).
+and the expected critical path is **A–C–G–I–J**. When merged, H finishes through its later predecessor by day $56.17$, I finishes by day $60.50$, and J finishes by day $63.00$.
 
-### (c) Confidence of completion by \(t_e+5\) days
+### (c) Confidence of completion by $t_e+5$ days
 
 Only critical-path activities contribute to the project variance in this calculation:
 
-\[
+$$
 \sigma_p^2=7.11+34.03+26.69+1.36+0.25=\boxed{69.44\text{ days}^2}
-\]
+$$
 
-\[
+$$
 \sigma_p=\sqrt{69.44}=8.33\text{ days}
-\]
+$$
 
 The requested deadline is:
 
-\[
+$$
 t_s=63+5=68\text{ days}
-\]
+$$
 
-\[
+$$
 z=\frac{68-63}{8.33}=0.60
-\]
+$$
 
 From the supplied cumulative normal table:
 
-\[
+$$
 \Phi(0.60)=0.7257
-\]
+$$
 
 Therefore:
 
-\[
+$$
 \boxed{P(T\leq68)=72.57\%}
-\]
+$$
 
-The project has approximately 72.6% confidence of finishing no later than \(t_e+5\). This is good as a one-sided deadline probability, but it is incomplete for a perishable deliverable that must also avoid arriving too early.
+The project has approximately 72.6% confidence of finishing no later than $t_e+5$. This is good as a one-sided deadline probability, but it is incomplete for a perishable deliverable that must also avoid arriving too early.
 
-### (d) Probability of completion within \(t_e\pm5\) days
+### (d) Probability of completion within $t_e\pm5$ days
 
 The acceptable interval is day 58 to day 68:
 
-\[
+$$
 z_{lower}=\frac{58-63}{8.33}=-0.60
-\]
+$$
 
-\[
+$$
 z_{upper}=\frac{68-63}{8.33}=+0.60
-\]
+$$
 
 By symmetry:
 
-\[
+$$
 \Phi(-0.60)=1-\Phi(0.60)=0.2743
-\]
+$$
 
-\[
+$$
 P(58<T<68)=0.7257-0.2743
-\]
+$$
 
-\[
+$$
 \boxed{P(58<T<68)=0.4514=45.14\%}
-\]
+$$
 
 This means there is:
 
@@ -242,19 +242,19 @@ This means there is:
 
 ### (e) Evaluation of the proposed day-63 to day-68 window
 
-The proposed interval is \(63\leq T\leq68\):
+The proposed interval is $63\leq T\leq68$:
 
-\[
+$$
 z_{lower}=0,\qquad z_{upper}=0.60
-\]
+$$
 
-\[
+$$
 P(63<T<68)=\Phi(0.60)-\Phi(0)
-\]
+$$
 
-\[
+$$
 \boxed{P(63<T<68)=0.7257-0.5000=0.2257=22.57\%}
-\]
+$$
 
 Thus, shifting the lower boundary to the mean has **halved** the chance of hitting the original window. There is:
 

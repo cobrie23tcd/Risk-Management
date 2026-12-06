@@ -22,6 +22,7 @@ Create "Exam Paper Solutions\Risk Paper [YEAR] Solutions.md" and structure it as
 ANSWER STYLE
 - Give answers that could be used directly in an exam: informed, structured, succinct, and technically specific.
 - Prefer bullets, numbered steps, small tables, equations and explicit conclusions.
+- Use GitHub-compatible Markdown math delimiters: use `$...$` for inline equations and put `$$` on separate lines around display equations. Do not use `\(...\)` or `\[...\]`, because GitHub renders those as raw text.
 - For descriptive questions, define the concept, explain its purpose, show how it is applied, give at least one engineering/industry example, state limitations, and connect the theory to practice.
 - For safety questions, distinguish hazard, risk, cause, consequence and existing safeguards.
 - Apply the hierarchy of controls in this order: eliminate, substitute/design out, reduce/engineering controls, warning/safety devices, procedures/training/administration, then PPE.
@@ -43,9 +44,9 @@ PERT / NUMERICAL CHECKLIST
 If the paper uses impact, likelihood and pessimistic time:
 1. Calculate risk magnitude = (impact × likelihood) / 25 unless a supplied course risk scale says otherwise.
 2. State and use the specified rounding rule.
-3. Show \(t_o\), \(t_m\), \(t_p\), \(t_e\), and task variance for every activity.
-4. Use \(t_e=(t_o+4t_m+t_p)/6\).
-5. Use task variance \(\sigma^2=((t_p-t_o)/6)^2\).
+3. Show $t_o$, $t_m$, $t_p$, $t_e$, and task variance for every activity.
+4. Use $t_e=(t_o+4t_m+t_p)/6$.
+5. Use task variance $\sigma^2=((t_p-t_o)/6)^2$.
 6. Identify every path and select the critical path using expected durations.
 7. Sum variances only for the relevant critical-path activities unless the question explicitly requires another method.
 8. Convert the requested deadline/window to z-scores and show the normal-table lookup.
