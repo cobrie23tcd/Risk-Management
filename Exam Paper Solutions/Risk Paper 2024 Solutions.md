@@ -92,7 +92,7 @@ Using most-likely durations, the complete path totals are:
 
 | Path | Duration (months) |
 |---|---:|
-| A–B–E–H–J | $6+7+4+4+4=\mathbf{25}$ |
+| A–B–E–H–J | $6+7+4+4+4=25$ |
 | A–C–F–H–J | $6+7+3+4+4=24$ |
 | A–C–G–I–J | $6+7+3+4+4=24$ |
 | A–D–I–J | $6+7+4+4=21$ |
@@ -124,19 +124,13 @@ More precisely, H starts after both E and F: E finishes at month 17 and F at mon
 
 For each activity:
 
-$$
-t_e=\frac{t_o+4t_m+t_p}{6},
-\qquad
-\sigma^2=\left(\frac{t_p-t_o}{6}\right)^2
-$$
+$t_e = (t_o + 4t_m + t_p)/6$,
+$\sigma^2 = ((t_p - t_o)/6)^2$.
 
 For example, for activity C:
 
-$$
-t_{e,C}=\frac{7+4(7)+12}{6}=\frac{47}{6}=7.833\text{ months},
-\qquad
-\sigma_C^2=\left(\frac{12-7}{6}\right)^2=0.694\text{ months}^2
-$$
+$t_e(C) = (7 + 4(7) + 12)/6 = 47/6 = 7.833$ months,
+$\sigma^2(C) = ((12 - 7)/6)^2 = 0.694$ months².
 
 | Activity | $t_o$ | $t_m$ | $t_p$ | Expected duration $t_e$ (months) | Variance $\sigma^2$ (months²) |
 |---|---:|---:|---:|---:|---:|
@@ -157,62 +151,45 @@ Expected path durations using the PERT means:
 |---|---:|
 | A–B–E–H–J | $6+7.167+4+4+4.167=25.333$ |
 | A–C–F–H–J | $6+7.833+3.5+4+4.167=25.500$ |
-| A–C–G–I–J | $6+7.833+3.833+4.167+4.167=\mathbf{26.000}$ |
+| A–C–G–I–J | $6+7.833+3.833+4.167+4.167=26.000$ |
 | A–D–I–J | $6+7.333+4.167+4.167=21.667$ |
 
-The PERT expected critical path is therefore **A–C–G–I–J**, with expected project duration:
-
-$$
-\boxed{T_{\text{expected}}=26.000\text{ months}}
-$$
+The PERT expected critical path is therefore **A–C–G–I–J**, with expected project duration **26.000 months**.
 
 Using the single-critical-path approximation, sum only the variances on A–C–G–I–J:
 
-$$
-\sigma^2_{\text{project}}
-=\sigma_A^2+\sigma_C^2+\sigma_G^2+\sigma_I^2+\sigma_J^2
-=0.444+0.694+0.694+0.250+0.250
-=\boxed{2.333\text{ months}^2}
-$$
+$\sigma_p^2 = \sigma_A^2 + \sigma_C^2 + \sigma_G^2 + \sigma_I^2 + \sigma_J^2
+= 0.444 + 0.694 + 0.694 + 0.250 + 0.250 = 2.333$ months².
 
-Thus $\sigma_{\text{project}}=\sqrt{2.333}=1.528$ months. The expected critical path has changed from the most-likely baseline (A–B–E–H–J), and the expected A–C–F–H–J path is only 0.5 month shorter. This changes the risk-management focus: manage C and G as well as I and J, and pay close attention to the near-critical paths and merge points. The one-path variance is an approximation; the close path totals make the result particularly sensitive to path switching.
+Thus $\sigma_p = 1.528$ months (the square root of 2.333). The expected critical path has changed from the most-likely baseline (A–B–E–H–J), and the expected A–C–F–H–J path is only 0.5 month shorter. This changes the risk-management focus: manage C and G as well as I and J, and pay close attention to the near-critical paths and merge points. The one-path variance is an approximation; the close path totals make the result particularly sensitive to path switching.
 
-### (c) Probability of readiness between $T_{\text{expected}}$ and $T_{\text{expected}}+1$ month
+### (c) Probability of readiness between $T_e$ and $T_e+1$ month
 
 The requested interval is 26 to 27 months. Under the normal approximation:
 
-$$
-z_{\text{lower}}=\frac{26-26}{1.528}=0,
-\qquad
-z_{\text{upper}}=\frac{27-26}{1.528}=0.655\approx0.65
-$$
+$z_L = (26 - 26)/1.528 = 0$,
+$z_U = (27 - 26)/1.528 = 0.655 \approx 0.65$.
 
 Using the supplied table, $\Phi(0.65)=0.7422$ and $\Phi(0)=0.5000$. Therefore:
 
-$$
-P(26\leq T\leq27)=\Phi(0.65)-\Phi(0)
-=0.7422-0.5000
-=\boxed{0.2422\text{, or about }24.2\%}
-$$
+$P(26 \le T \le 27) = \Phi(0.65) - \Phi(0) = 0.7422 - 0.5000 = 0.2422$.
+
+**Result: about 24.2%.**
 
 The chance of being ready within this specific one-month window is low—about one in four under the stated approximation. A high probability of finishing *by* the end of a deadline is not the same as a high probability of finishing *inside* a delivery window.
 
-### (d) Is negotiating the later window from $T_{\text{expected}}+1$ to $T_{\text{expected}}+2$ months a good strategy?
+### (d) Is negotiating the later window from $T_e+1$ to $T_e+2$ months a good strategy?
 
 The paper refers to a probability “calculated in part (b)”; the probability is actually requested in **part (c)**. Interpreting this as a request to compare the two one-month windows, the later interval is 27 to 28 months:
 
-$$
-z_{\text{lower}}=\frac{27-26}{1.528}=0.655\approx0.65,
-\qquad
-z_{\text{upper}}=\frac{28-26}{1.528}=1.309\approx1.31
-$$
+$z_L = (27 - 26)/1.528 = 0.655 \approx 0.65$,
+$z_U = (28 - 26)/1.528 = 1.309 \approx 1.31$.
 
 From the supplied table, $\Phi(1.31)=0.9049$ and $\Phi(0.65)=0.7422$:
 
-$$
-P(27\leq T\leq28)=0.9049-0.7422
-=\boxed{0.1627\text{, or about }16.3\%}
-$$
+$P(27 \le T \le 28) = 0.9049 - 0.7422 = 0.1627$.
+
+**Result: about 16.3%.**
 
 If the deliverable must become ready **during** the shutdown window, shifting the whole one-month window later is **not** a good way to maximise the chance of hitting it: the probability falls from about 24.2% to 16.3%, because the later interval is farther into the right-hand tail of the assumed duration distribution.
 
