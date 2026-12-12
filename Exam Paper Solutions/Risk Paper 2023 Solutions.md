@@ -113,6 +113,8 @@ The exact stock terminal value depends on whether the 5.4% fee is an acquisition
 
 ## Q2 — PERT schedule and delivery-window risk
 
+**Corrected supply-chain question:** the 2023 examination was corrected at the beginning of the test. The paper distributed by the Exams Office showed the 51–55-week window, but the corrected window is **weeks 103 to 105**.
+
 ### (a) Expected durations and variances
 
 For each activity:
@@ -166,7 +168,9 @@ $$
 
 **Project-management interpretation:** the baseline duration is 103 weeks, but B, E, H and J on the critical chain and C/F on the near-critical paths all require active monitoring. The A–C–F–H–J path is only about 1.2 weeks shorter, so path switching may occur.
 
-### (b) Probability of being ready between weeks 51 and 55
+### (b) Probability of being ready between weeks 103 and 105
+
+The printed 51–55-week window is superseded by the corrected 103–105-week window.
 
 Assume the independent critical-path durations aggregate approximately normally:
 
@@ -177,34 +181,39 @@ $$
 The z-scores are:
 
 $$
-z_{51}=\frac{51-103}{4.447}=-11.70,
+z_{103}=\frac{103-103}{4.447}=0,
 \qquad
-z_{55}=\frac{55-103}{4.447}=-10.80
+z_{105}=\frac{105-103}{4.447}=0.450
 $$
 
-Both are far below zero and the supplied normal table's tail is effectively exhausted. The probability is therefore **approximately zero**:
+The supplied normal table gives $\Phi(0)=50.00\%$ and $\Phi(0.450)\approx67.35\%$. The probability that $T$ is between the two corrected limits is:
 
 $$
-\boxed{P(51\le T\le55)\approx0}
+\boxed{P(103\le T\le105)=\Phi(0.450)-\Phi(0)=67.35\%-50.00\%=17.35\%}
 $$
 
-This is a statement of the normal approximation, not an assessment that the probability is exactly zero in reality. The result is so low because the 51–55-week window is 48 weeks below the PERT expected project duration. The table should not be rounded to a positive 0.0000 while ignoring the 12-sigma tail. A Monte Carlo or bounded activity distribution would give a small positive probability, especially if the data or critical-path assumptions differ, but it would still be effectively negligible in a simple PERT model.
+The 17.35% result is not because the project has no chance of finishing near week 103. It is small because the normal distribution is centred at week 103, while the two-week interval lies entirely to the right of the mean. About 50% of the normal approximation predicts completion before week 103 and about 32.65% after week 105.
 
-This creates a severe supply-chain and contractual risk. The current procurement and shipment commitments are incompatible with the estimated completion range unless the project inputs or window are changed.
+This creates a significant supply-chain and contractual risk. The project has only about a 17.35% chance of completing in the available window under the stated PERT assumptions.
+
+**Printed-distribution typo check:** if the now superseded 51–55-week window is used instead, the z-scores are about $-11.70$ and $-10.80$, giving an approximately zero normal-table probability. That is not the answer for the corrected test question.
 
 ### (c) How to increase completion probability within the window above 70%
 
-There are at least four connected approaches. For a target probability over 70%, simply adding a nominal contingency is insufficient: it must change the mean, variance, window or supply-chain commitment.
+There are at least four connected approaches. The 103–105 window is only two weeks wide, while the current PERT standard deviation is 4.447 weeks, so simply adding cost contingency or moving the baseline by a few days is unlikely to provide over 70% confidence.
 
 #### 1. Schedule compression
 
-If the fixed window remains weeks 51–55, the PERT mean must be moved from week 103 much closer to week 53. A reduction of roughly 50 weeks is required:
+For the corrected window, it is possible to move the mean, but a change of only a few weeks is not enough unless uncertainty is also reduced. Quantitatively, a symmetric 70% central interval spanning weeks 103–105 requires 70% of the distribution between $z=\pm1.036$:
 
 $$
-\Delta T_e\approx103-53=50\text{ weeks}
+\sigma_{\text{required}}\leq\frac{105-103}{2(1.036)}
+=0.965\text{ weeks}
 $$
 
-This is not achieved by small task improvements. Options include:
+This is a very demanding target: it requires project completion uncertainty to be reduced from 4.447 weeks to less than about 0.97 weeks, and the window should be centred on the mean.
+
+In practice, compression and sequence changes could include:
 
 - redesign or scope reduction;
 - parallel engineering and construction;
@@ -215,23 +224,19 @@ This is not achieved by small task improvements. Options include:
 - eliminating approval rework and hold points;
 - reducing hand-offs and decision delays.
 
-Each proposal should be schedule-logic, cost and safety assessed. No safety or qualification stage should be compressed merely to obtain a probability target.
+Each proposal should be schedule-logic, cost and safety assessed. No safety or qualification stage should be removed merely to obtain a probability target.
 
 #### 2. Reduce critical-path uncertainty
 
-At a centred mean of 53 weeks, the 51–55 window is $\pm2$ weeks. For a 70% central interval:
+At the current mean of week 103, even reducing uncertainty does not make the 103–105 interval a central window. With $\sigma=4.447$, moving the mean to week 104 gives:
 
 $$
-z=1.04
+\Phi((105-104)/4.447)-\Phi((103-104)/4.447)
+=\Phi(0.225)-\Phi(-0.225)
+\approx17.8\%
 $$
 
-and the required standard deviation is approximately:
-
-$$
-\sigma\leq\frac{2}{1.04}=1.92\text{ weeks}
-$$
-
-This is 56.8% lower than the current standard deviation of 4.447 weeks. Practically:
+The practical purpose of variance reduction is therefore to make the two-week central window meaningful:
 
 - convert the largest uncertain activities to firm dates;
 - use lower-variance durations based on recent comparable work;
@@ -241,18 +246,17 @@ This is 56.8% lower than the current standard deviation of 4.447 weeks. Practica
 - remove change and rework risk;
 - monitor triggers and apply pre-agreed mitigation before delay is absorbed.
 
-The variance target means reducing uncertainty, not merely assigning a less pessimistic most-likely estimate.
+The variance target means reducing uncertainty, not merely assigning an optimistic most-likely estimate. A standard deviation below about 0.97 weeks is required for a central 70% probability in a two-week window.
 
 #### 3. Increase or move the supply-chain window
 
-At the current mean of 103 weeks and $\sigma=4.447$, a symmetric 70% window would need approximately:
+A more realistic short-term response is to negotiate the commercial window. At the current mean and standard deviation, an approximately 70% symmetric window around week 103 would require a half-width of:
 
 $$
-z=\pm1.036,\qquad
-\text{half-width}=1.036(4.447)=4.61\text{ weeks}
+1.036(4.447)\approx4.61\text{ weeks}
 $$
 
-Thus a symmetric window of about **week 98.4 to 107.6** would include approximately 70% of the normal distribution. Even this does not solve the 50-week mismatch with weeks 51–55. If the programme is not realistically deliverable in 53 weeks, procurement should negotiate a 98–108-week delivery window or a phased/partial shipment arrangement.
+Thus an approximately **98.4–107.6-week** symmetric window would provide about 70% confidence under the normal approximation. A wider, asymmetric window or an earlier shipment/partial shipment arrangement should be negotiated if a 103–105-week commitment cannot be made reliably.
 
 #### 4. Quantitative contingency and programme protection
 
@@ -266,7 +270,7 @@ Thus a symmetric window of about **week 98.4 to 107.6** would include approximat
 
 Monte Carlo should include correlation, rework and shared supplier events. It may show that nominal risk reduction is insufficient or that the window choice is the real issue.
 
-**Conclusion:** if the commercial obligation forces the 51–55-week window, the project requires major scope/schedule redesign and a radical reduction in uncertainty. If that is not feasible, the defensible decision is to renegotiate the shipment window or split delivery, not to report an optimistic PERT mean and pass the schedule risk to the supply chain.
+**Conclusion:** if the commercial obligation forces the 103–105-week window, the project requires major scope/schedule redesign and a radical reduction in uncertainty. If that is not feasible, the defensible decision is to renegotiate the shipment window or split delivery, not to report an optimistic PERT mean and pass the schedule risk to the supply chain.
 
 ### (d) Normal and beta distributions in PERT
 
